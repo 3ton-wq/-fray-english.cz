@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jana Fray - Výuka angličtiny</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ОСНОВНЫЕ СТИЛИ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; line-height: 1.6; color: #333; scroll-behavior: smooth; background: #fff; }
+        .container { max-width: 1100px; margin: auto; padding: 60px 20px; }
+        .bg-light { background: #f9f9f9; }
+        .bg-dark { background: #2c3e50; color: #fff; }
+
+        /* ШАПКА И НАВИГАЦИЯ */
+        header { 
+            background: #fff; 
+            padding: 15px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1100px; 
+            margin: auto; 
+            padding: 0 20px; 
+        }
+
+        .logo { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            color: #007bff; 
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: #333; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+            transition: 0.3s; 
+            text-transform: uppercase; 
+        }
+        nav ul li a:hover { color: #007bff; }
+
+        /* ГЛАВНЫЙ БАННЕР (HERO) */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), 
+                        url('baner.png'); 
+            background-size: cover; 
+            background-position: center; 
+            color: #fff; 
+            text-align: center; 
+            padding: 140px 20px; 
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        
+        .btn { 
+            display: inline-block; 
+            background: #007bff; 
+            color: #fff; 
+            padding: 15px 35px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: bold;
+            transition: 0.3s; 
+            margin-top: 30px;
+        }
+        .btn:hover { background: #0056b3; transform: translateY(-2px); }
+
+        /* ЗАГОЛОВКИ */
+        h2 { text-align: center; margin-bottom: 50px; font-size: 2.2rem; position: relative; }
+        h2::after { content: ''; width: 60px; height: 3px; background: #007bff; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); }
+
+        /* СЕКЦИЯ O MNĚ (ОБНОВЛЕННАЯ) */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .about-photo-large {
+            flex: 0 0 350px;
+            height: 350px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .about-photo-large img { width: 100%; height: 100%; object-fit: cover; }
+        .about-content-right { flex: 1; }
+        .about-intro-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+            font-style: italic;
+            border-left: 4px solid #007bff;
+            padding-left: 20px;
+        }
+        .about-highlights-list { list-style: none; }
+        .about-highlights-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        .about-highlights-list li::before {
+            content: '✓';
+            color: #007bff;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* КАРТОЧКИ УСЛУГ */
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        .service-card { 
+            background: #fff; 
+            padding: 30px; 
+            border-left: 5px solid #007bff; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+        }
+        .highlight-box { 
+            background: #e7f3ff; 
+            padding: 30px; 
+            text-align: center; 
+            margin-top: 50px; 
+            border-radius: 10px; 
+            border: 2px dashed #007bff; 
+        }
+
+        /* ТАБЛИЦА */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: #fff; }
+        table th, table td { padding: 15px; border: 1px solid #ddd; text-align: left; }
+        table th { background: #007bff; color: white; }
+
+        /* ФОРМА */
+        .contact-form { display: flex; flex-direction: column; max-width: 600px; margin: 30px auto 0; }
+        .contact-form input, .contact-form textarea { padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        .contact-form button { border: none; cursor: pointer; }
+
+        /* МОБИЛЬНАЯ ВЕРСИЯ */
+        @media (max-width: 900px) {
+            .about-container { flex-direction: column; text-align: center; }
+            .about-photo-large { flex: 0 0 250px; height: 250px; }
+            .about-highlights-list { display: inline-block; text-align: left; }
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Jana Fray</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#o-mne">O mně</a></li>
+                <li><a href="#vyuka">Výuka</a></li>
+                <li><a href="#cenik">Ceník</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Výuka angličtiny</h1>
+            <p>Již 15 let se věnuji výuce angličtiny. Učím dospělé od začátečníků po pokročilé pro firemní komunikaci a  přípravu na pracovní pohovor a práci. Také se specializuji na doučování angličtiny ZŠ, SŠ, VŠ, přípravu k maturitě z angličtiny, <strong>přijímacím zkouškám</strong> z angličtiny na VŠ.</p>
+	    <p>Dále nabízím jazykový servis pro firmy – <strong>firemní výuka</strong> angličtiny, překlady, korektury, komunikace se zahraničními partnery a <strong>tlumočení</strong> na jednáních.</p>
+            <a href="#kontakt" class="btn">Zkušební hodina ZDARMA</a>
+        </div>
+    </section>
+
+    <section id="o-mne" class="container">
+        <h2>O mně</h2>
+        <div class="about-container">
+            <div class="about-photo-large">
+                <img src="foto.jpg" alt="Jana Fray">
+            </div>
+            <div class="about-content-right">
+                <p>Mám vysokoškolské pedagogické vzdělání.</p>
+                <p>Všeobecnou státní jazykovou zkoušku z angličtiny jsem složila na výbornou.</p>
+                <p>Jazykové znalosti jsem získala během studia v rámci studijního pobytu v USA.</p>
+                <p>Po ukončení studia jsem 2 roky pracovala jako učitelka na střední pedagogické škole a současně jako lektorka v jazykové škole.</p>
+                <p>Pracovala jsem 4 roky v USA Indii a Bangladéši.</p>
+                <p>Jsem v neustálém kontaktu s rodilými mluvčími.</p>
+                <p>Od roku 2015 se zabývám individuální výukou angličtiny.</p>
+                <p>Učím všechny jazykové úrovně.</p>
+                <p>Mám zkušenosti s výukou dospělých i dětí.</p>
+		<p style="margin-bottom: 100px;">Také se specializuji na kurzy obchodního jazyka, firemní komunikace a přípravu k různým zkouškám.</p>
+            </div>
+	</div>
+    </section>
+
+    <section id="vyuka" class="bg-light">
+    <div class="container">
+        <h2>Výuka</h2>
+        
+        <!-- Блок "Jak probíhá" -->
+        <div style="max-width: 800px; margin: 0 auto 30px;">
+            <h3 style="margin-bottom: 10px;">Jak probíhá?</h3>
+            <p>Snažím se vytvářet <strong>přátelskou atmosféru</strong>. Záleží mi na tom, aby to, co se učíte, mělo smysl.</p>
+            <p>Gramatiku učím <strong>v praxi</strong>, používám příklady, analogii na základě svých zkušeností.</p>
+            <p>Snažím o maximální využití hodin k aktivní náplni, proto domácí úkoly většinou opravuji mimo lekce.</p>
+            <p>Při výuce využívám kombinaci učebnic, které přizpůsobím pro každého individuálně.</p>
+        </div>
+
+        <!-- Блок "Jak probíhá první hodina?" -->
+        <div class="highlight-box" style="max-width: 750px; margin: 0 auto 60px; padding: 25px; border-radius: 15px;">
+            <h3 style="color: #333;">Jak probíhá první hodina?</h3>
+            <p>První hodina je <strong style="color: #007bff;">ZDARMA</strong>. Na první hodině proběhne vzájemné představení, ověření vstupních znalostí, představení učebních metod a domluvení cílů, postupu, frekvence a délky lekcí.</p>
+        </div>
+
+        <!-- Новая сетка с подробным описанием услуг -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; align-items: start;">
+            
+            <!-- Левая колонка: INDIVIDUÁLNÍ VÝUKA -->
+            <div style="background: #fff; padding: 35px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid #007bff;">
+                <h3 style="color: #007bff; text-transform: uppercase; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Individuální výuka</h3>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 8px;">Doučování pro žáky ZŠ, SŠ a studenty VŠ</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Pomůžu dohnat zameškanou látku, vysvětlit nejasnosti, procvičit novou látku či připravit na přestup na jinou školu. Výuku přizpůsobuji Vašemu tempu a stylu učení.</p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 8px;">Příprava na maturitu a přijímací zkoušky</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Zahrnuje zpracování maturitních témat, gramatiku a nácvik písemné i ústní části. Mám k dispozici řadu sbírek modelových testů a poslechů.</p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 8px;">Příprava na práci v AJ firmách</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Příprava na pracovní pohovory, stipendijní pobyty a práce v mezinárodním prostředí. Součástí je i nácvik business korespondence.</p>
+                </div>
+
+                <div>
+                    <h4 style="margin-bottom: 8px;">Výuka on-line</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Nemáte čas na dojíždění? Nabízím efektivní a flexibilní výuku přes <strong>WhatsApp</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Правая колонка: PRO FIRMY -->
+            <div style="background: #fff; padding: 35px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid #2c3e50;">
+                <h3 style="color: #2c3e50; text-transform: uppercase; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Pro firmy</h3>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 8px;">Firemní výuka</h4>
+                    <ul style="list-style: none; padding: 0; font-size: 0.95rem; color: #555;">
+                        <li style="margin-bottom: 5px;">• Kurzy na míru potřebám klientů</li>
+                        <li style="margin-bottom: 5px;">• Výuka pro jednotlivce i skupiny</li>
+                        <li style="margin-bottom: 5px;">• Čas podle požadavků firmy</li>
+                        <li>• Zaměření na typické pracovní situace</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin-bottom: 8px;">Překlady a korektury</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Kvalitní překlady a spolehlivé korektury. Zajistím i grafické zpracování překladu a výhodnou cenu tisku.</p>
+                </div>
+
+                <div>
+                    <h4 style="margin-bottom: 8px;">Tlumočení</h4>
+                    <p style="font-size: 0.95rem; color: #555;">Vyřizování obchodní korespondence a tlumočení na jednáních, školeních či jiných firemních akcích.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="cenik" class="container">
+        <h2>Ceník</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Délka lekce</th>
+                        <th>Počet osob</th>
+                        <th>Cena za osobu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>60 minut</td><td>1</td><td>500 Kč</td></tr>
+                    <tr><td>60 minut</td><td>2</td><td>320 Kč</td></tr>
+                    <tr><td>60 minut</td><td>3</td><td>250 Kč</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Блок с текстом под таблицей -->
+        <div style="text-align: center; color: #666; margin-top: 40px;">
+            <p style="margin-bottom: 35px;">Ceny u kurzů pro více než 3 osoby, více než 60 minut a u firemních kurzů stanovuji dohodou.</p>
+            <p style="margin-bottom: 35px;">Při dojíždění ke studentům je cena stanovena dohodou v závislosti na lokalitě. Konečná cena závisí na náročnosti na přípravu.</p>
+            <p style="margin-bottom: 35px;">U překladatelských služeb a korektur cena se odvíjí od náročnosti textu, kvality výchozího textu a rozsahu zakázky.</p>
+            <p style="margin-bottom: 70px;">Tlumočení dohodou.</p> 
+            <!-- Последний отступ (150px) как раз "вытолкнет" контакты вниз за пределы видимости -->
+        </div>
+    </section>
+
+    <section id="kontakt" class="bg-dark">
+        <div class="container">
+            <h2>Kontakt</h2>
+            <p style="text-align: center;">Email: <strong>jana.fray.anglictina@gmail.com</strong></p>
+            
+            <form class="contact-form">
+                <input type="text" placeholder="Vaše jméno" required>
+                <input type="email" placeholder="Váš e-mail" required>
+                <textarea placeholder="O jakou službu máte zájem?" rows="4"></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Odeslat poptávku</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; font-size: 0.85rem; color: #999; border-top: 1px solid #eee;">
+        &copy; 2024 Jana Fray. Všechna práva vyhrazena.
+    </footer>
+
+</body>
+</html>

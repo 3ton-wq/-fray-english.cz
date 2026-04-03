@@ -1,0 +1,58 @@
+/* UPRAVENÁ NAVIGACE */
+header { 
+    background: #fff; 
+    padding: 15px 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; /* Logo vlevo, menu vpravo */
+    align-items: center; 
+    max-width: 1200px; 
+    margin: auto; 
+    padding: 0 30px; 
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 25px; /* Mezery mezi položkami menu */
+}
+
+nav ul li a { 
+    text-decoration: none; 
+    color: #333; 
+    font-weight: 600; 
+    font-size: 0.95rem;
+    transition: 0.3s; 
+    text-transform: uppercase; /* Volitelné: vypadá to profesionálněji */
+}
+
+nav ul li a:hover { 
+    color: #007bff; 
+}
+
+/* Úprava pro mobily - aby menu nezůstalo "rozbité" vpravo */
+@media (max-width: 768px) {
+    nav { 
+        flex-direction: column; 
+        text-align: center;
+    }
+    nav ul { 
+        margin-top: 15px; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+    }
+    nav ul li { 
+        margin: 5px 10px; 
+    }
+}
